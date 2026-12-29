@@ -2,6 +2,7 @@ from logging import getLogger
 from sys import exit
 
 import pandas as pd
+import pandas_gbq
 
 log = getLogger()
 
@@ -32,7 +33,8 @@ def write_bigquery():
         for field in table_fields.get("fields", [])
     ]
 
-    df.to_gbq(
+    pandas_gbq.to_gbq(
+        df,
         destination_table="{{ dataset }}.{{ destinationTable }}",
         chunksize={{ chunksize }} or None,
         location="{{ location }}",

@@ -2,9 +2,9 @@ from os.path import dirname, join
 from tempfile import NamedTemporaryFile
 from typing import Optional
 
-from airflow.operators.bash import BashOperator
+from airflow.providers.standard.operators.bash import BashOperator
 from airflow.providers.google.cloud.hooks.bigquery import BigQueryHook
-from airflow.utils.context import Context
+from airflow.sdk import Context
 from jinja2 import Environment
 
 TEMPLATE_FILE_PATH = join(dirname(__file__), "templates", "pandas_to_bigquery.j2")
