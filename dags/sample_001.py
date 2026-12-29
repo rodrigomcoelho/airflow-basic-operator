@@ -1,8 +1,8 @@
 from datetime import datetime
 from os.path import dirname, join
 
-from airflow import DAG
-from airflow.operators.empty import EmptyOperator
+from airflow.sdk import DAG
+from airflow.providers.standard.operators.empty import EmptyOperator
 from fisia.financeiro.operators.pandas_to_bigquery import PandasToBigQueryOperator
 from pendulum import timezone
 
@@ -13,7 +13,7 @@ with DAG(
     default_args={
         "owner": "analytics.engineering",
     },
-    schedule_interval="@daily",
+    schedule="@daily",
 ) as dag:
     jobs = {
         "start": EmptyOperator(task_id="start"),

@@ -6,13 +6,15 @@ authors = ["Rodrigo Coelho <rodrigo.coelho@gruposbf.com.br>"]
 readme = "README.md"
 
 [tool.poetry.dependencies]
-python = "3.10.6"
-apache-airflow = "2.9.1"
-black = "^24.3.0"
-pandas = "^1.5.3"
-autoflake = "^2.0.1"
-isort = "^5.12.0"
-apache-airflow-providers-google = "^8.10.0"
+python = ">=3.12,<3.14"
+apache-airflow = "3.4.1"
+apache-airflow-providers-standard = "^1.23.0"
+black = "^26.12.0"
+pandas = "^3.1.2"
+pandas-gbq = "^0.35.8"
+autoflake = "^2.4.0"
+isort = "^9.0.2"
+apache-airflow-providers-google = "^23.2.0"
 
 
 [build-system]
